@@ -18,6 +18,7 @@ type Item struct {
 	dist int64
 }
 
+// 優先度付きキューの構造定義
 type PriorityQueue []Item
 
 func (pq PriorityQueue) Len() int {
@@ -44,6 +45,7 @@ func (pq *PriorityQueue) Pop() any {
 	return item
 }
 
+// ダイクストラ法
 func dijkstra(
 	graph [][]Edge,
  	start, goal int,
