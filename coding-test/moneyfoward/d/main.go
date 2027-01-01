@@ -1,15 +1,15 @@
 package main
 
 import (
+	"container/heap"
 	"fmt"
 	"io"
 	"os"
 	"strings"
-	"container/heap"
 )
 
 type Edge struct {
-	to int
+	to   int
 	cost int64
 }
 
@@ -48,9 +48,9 @@ func (pq *PriorityQueue) Pop() any {
 // ダイクストラ法
 func dijkstra(
 	graph [][]Edge,
- 	start, goal int,
+	start, goal int,
 	blocked []bool,
-	) int64 {
+) int64 {
 	const INF int64 = 1 << 60
 
 	dist := make([]int64, len(graph))
@@ -87,13 +87,12 @@ func dijkstra(
 				heap.Push(pq, Item{
 					node: edge.to,
 					dist: newDist,
-			})
+				})
 			}
 		}
 	}
 	return -1
 }
-
 
 func main() {
 	// このコードは標準入力と標準出力を用いたサンプルコードです。
@@ -103,7 +102,7 @@ func main() {
 	var N, M int
 	fmt.Sscan(lines[0], &N, &M)
 
-	graph := make ([][]Edge, N+1)
+	graph := make([][]Edge, N+1)
 
 	for i := 1; i <= M; i++ {
 		var u, v int
